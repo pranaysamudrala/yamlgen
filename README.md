@@ -7,6 +7,10 @@ A small web app and API that catch structural mistakes in Kubernetes manifests *
 ![MUI](https://img.shields.io/badge/MUI-007FFF?logo=mui&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white)
 
+**🔗 Live demo: [yamlgen.vercel.app](https://yamlgen.vercel.app)**
+
+![yamlgen screenshot](docs/screenshot.png)
+
 ## ✨ Features
 
 - **Multi-document support**: validates every document in a `---` separated file and reports errors by document index.
@@ -33,8 +37,10 @@ npm run dev
 
 ## 🔌 API
 
+Try it against the live deployment, or use `http://localhost:3000` locally:
+
 ```bash
-curl -X POST http://localhost:3000/api/validate \
+curl -X POST https://yamlgen.vercel.app/api/validate \
   -H "Content-Type: application/json" \
   -d '{"yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\n"}'
 ```
